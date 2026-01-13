@@ -1,0 +1,36 @@
+<div class="container mt-4">
+    <div class="row mb-3">
+        <div class="col">
+            <h2>Item Detail</h2>
+            <form [formGroup]="form" (ngSubmit)="saveItem()">
+                <div class="col-12">
+                    <label for="itemId">Item ID</label>
+                    <input type="text" class="form-control" 
+                    formControlName="itemId" />
+                </div>
+                <div class="col-12">
+                    <label for="itemName">Item Name</label>
+                    <input type="text" class="form-control" 
+                    formControlName="itemName" />
+                </div>
+                <div class="col-12">
+                    <label for="itemPrice">Item Price</label>
+                    <input type="text" class="form-control" 
+                    formControlName="itemPrice" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>              
+            </form>
+        </div>
+    </div>
+</div>
+
+@if(showToast){
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div class="toast show align-items-center text-bg-{{toastType}}" >
+            <div class="toast-body">
+                {{errorMessage}}
+            </div>
+        </div>
+
+    </div>
+}
